@@ -1,0 +1,47 @@
+{
+  "source": "StitchMCP",
+  "projectId": "projects/4671088538364303020",
+  "screenId": "projects/4671088538364303020/screens/ccf3594ae740478091b951671a65c235",
+  "title": "Arcade Pac-Man Retro UI",
+  "grid": {
+    "totalCols": 28,
+    "totalRows": 36,
+    "hudTopRows": 3,
+    "mazeRows": 31,
+    "hudBottomRows": 2,
+    "tileSize": 16,
+    "canvasWidth": 448,
+    "canvasHeight": 496
+  },
+  "colors": {
+    "background": "#000000",
+    "cabinetBg": "#030308",
+    "wall": "#2121DE",
+    "pellet": "#FFB897",
+    "pacman": "#FFFF00",
+    "ghostDoor": "#FFB8FF",
+    "ghosts": {
+      "blinky": "#FF0000",
+      "pinky": "#FFB8FF",
+      "inky": "#00FFFF",
+      "clyde": "#FFB852",
+      "frightened": "#0000DE",
+      "frightenedFlash": "#FFB897",
+      "eyesSclera": "#FFFFFF",
+      "eyesPupil": "#2121DE"
+    }
+  },
+  "typography": {
+    "display": "'Press Start 2P', monospace",
+    "secondary": "'Chakra Petch', sans-serif"
+  },
+  "vectorSpecs": {
+    "doubleWallOuterOffset": 1,
+    "doubleWallInnerOffset": 4,
+    "doubleWallLineWidth": 2,
+    "pelletSize": 4,
+    "energizerRadius": 6,
+    "pacmanRadius": 7,
+    "ghostRadius": 7
+  }
+}

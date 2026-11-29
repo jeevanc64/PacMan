@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Arcade Pac-Man 1980</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="app">
+    <!-- ==================== MAIN MENU SCREEN ==================== -->
+    <section id="screen-menu" class="app-screen app-screen--active menu-screen" aria-label="Main Menu">
+      <button id="btnFullscreenMenu" class="arcade-pill fullscreen-btn" type="button" title="Fullscreen (F)">⛶</button>
+
+      <div class="menu-card">
+        <div class="menu-badge">MIDWAY 1980 EDITION</div>
+        <h1 class="menu-title">PAC-MAN</h1>
+
+        <div class="menu-logo-row" aria-hidden="true">
+          <div class="menu-pac"></div>
+          <span class="menu-dot"></span>
+          <span class="menu-dot"></span>
+          <span class="menu-dot"></span>
+          <span class="menu-ghost" style="background:#FF0000"></span>
+          <span class="menu-ghost" style="background:#FFB8FF"></span>
+          <span class="menu-ghost" style="background:#00FFFF"></span>
+          <span class="menu-ghost" style="background:#FFB852"></span>
+        </div>
+
+        <div class="menu-high">HIGH SCORE: <span id="menuHighScore">10000</span></div>
+
+        <div class="menu-field">
+          <label for="menuPlayerName">PLAYER NAME</label>
+          <input id="menuPlayerName" class="arcade-input" type="text" maxlength="12" value="PLAYER 1" autocomplete="off">
+        </div>
+
+        <div class="menu-field">
+          <label>DIFFICULTY</label>
+          <div class="diff-group">
+            <button class="diff-btn" type="button" data-difficulty="EASY">EASY</button>
+            <button class="diff-btn active" type="button" data-difficulty="NORMAL">NORMAL</button>
+            <button class="diff-btn" type="button" data-difficulty="HARD">HARD</button>
+          </div>
+        </div>
+
+        <div class="menu-field">
+          <label for="menuLevelSelect">START ROUND</label>
+          <select id="menuLevelSelect" class="arcade-input">
+            <option value="1">ROUND 01 — CHERRY</option>
+            <option value="2">ROUND 02 — STRAWBERRY</option>
+            <option value="3">ROUND 03 — ORANGE</option>
+            <option value="4">ROUND 04 — APPLE</option>
+            <option value="5">ROUND 05 — MELON</option>
+            <option value="6">ROUND 06 — GALAXIAN</option>
+            <option value="7">ROUND 07 — BELL</option>
+            <option value="8">ROUND 08 — KEY</option>
+          </select>
+        </div>
+
+        <div class="menu-actions">
+          <button id="btnPlayGame" class="menu-btn menu-btn--primary" type="button">PLAY GAME</button>
+          <div class="menu-sub-actions">
+            <button id="btnOpenSettings" class="menu-btn" type="button">SETTINGS</button>
+            <button id="btnOpenLeaderboard" class="menu-btn" type="button">LEADERBOARD</button>
+            <button id="btnOpenAchievements" class="menu-btn" type="button">ACHIEVEMENTS</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ARCADE GAME SCREEN ==================== -->
+    <section id="screen-game" class="app-screen game-screen" aria-label="Pac-Man Game">
+      <div class="arcade-workspace">
+        <div class="cabinet-column">
+          <header class="cabinet-shell cabinet-header">
+            <div class="marquee-left">
+              <span class="status-led" aria-hidden="true"></span>
+              <h2 class="marquee-text">PAC-MAN</h2>
+            </div>
+            <div class="marquee-right">
+              <button id="btnBackToMenu" class="arcade-pill sound-btn" type="button">MENU</button>
+              <button id="soundToggleBtn" class="arcade-pill sound-btn" type="button" aria-label="Toggle sound">
+                <span id="soundIcon">🔊</span>
+              </button>
+              <button id="btnFullscreenGame" class="arcade-pill sound-btn" type="button" title="Fullscreen (F)">⛶</button>
+            </div>
+          </header>
+
+          <main class="cabinet-shell arcade-main">
+            <div class="crt-screen">
+              <section class="hud-top" aria-label="Scoreboard">
+                <div class="hud-col-left">
+                  <div class="hud-label-red">1UP</div>
+                  <div id="scoreDisplay" class="hud-value">00</div>
+                </div>
+                <div class="hud-col-center">
+                  <div class="hud-label-red">HIGH SCORE</div>
+                  <div id="highScoreDisplay" class="hud-value">10000</div>
+                </div>
+                <div class="hud-col-right">
+                  <div class="hud-label-cyan">ROUND</div>
+                  <div id="roundDisplay" class="hud-value-yellow">01</div>
+                </div>
+              </section>
+
+              <div id="frightenedBarContainer" class="frightened-bar-container" aria-hidden="true">
+                <div class="frightened-bar-track">
+                  <div id="frightenedBar" class="frightened-bar-fill"></div>
+                </div>
+                <span id="frightenedTimerLabel" class="frightened-timer-label">8.0s</span>
+              </div>
+
+              <div class="canvas-stage">
+                <canvas id="pacmanCanvas"></canvas>
+
+                <div id="overlayReady" class="overlay overlay-ready">
+                  <div class="ready-text">READY!</div>
+                </div>
+
+                <div id="overlayGameOver" class="overlay overlay-gameover hidden">
+                  <div class="gameover-title">GAME OVER</div>
+                  <div id="newHighBadge" class="new-high-badge hidden">NEW HIGH SCORE!</div>
+                  <div class="game-over-details">
+                    <div>SCORE: <span id="finalScore">000000</span></div>
+                    <div>HIGH: <span id="finalHighScore">010000</span></div>
+                    <div>ROUND: <span id="finalRound">01</span></div>
+                  </div>
+                  <div class="gameover-name-row">
+                    <input id="gameOverNameInput" class="arcade-input" type="text" maxlength="12" value="PLAYER 1">
+                    <button id="btnSaveScore" class="arcade-pill save-score-btn" type="button">SAVE</button>
+                  </div>
+                  <div class="gameover-actions">
+                    <button id="restartBtn" class="restart-btn" type="button">PLAY AGAIN</button>
+                    <button id="btnGameOverMenu" class="arcade-pill pause-btn" type="button">MAIN MENU</button>
+                  </div>
+                </div>
+
+                <div id="overlayVictory" class="overlay overlay-victory hidden">
+                  <div class="victory-title">STAGE CLEARED!</div>
+                  <p class="victory-sub">NEXT ROUND LOADING...</p>
+                </div>
+              </div>
+
+              <section class="hud-bottom" aria-label="Lives and Bonus Fruits">
+                <div class="lives-container" id="livesContainer"></div>
+                <div class="fruit-container" id="fruitTrackContainer"></div>
+              </section>
+            </div>
+          </main>
+
+          <footer class="cabinet-shell cabinet-footer mobile-controls">
+            <div class="controls-status-bar">
+              <div class="controls-label-group">
+                <span class="controls-label-muted">CONTROL:</span>
+                <span class="controls-label-accent">SWIPE / D-PAD / KEYS</span>
+              </div>
+              <div class="controls-action-group">
+                <button id="pauseBtn" class="arcade-pill pause-btn" type="button">PAUSE</button>
+                <span id="fpsCounter" class="fps-counter">60 FPS</span>
+              </div>
+            </div>
+
+            <div class="dpad-wrapper">
+              <div class="dpad-grid" role="group" aria-label="Arcade D-Pad">
+                <div class="dpad-pivot" aria-hidden="true">
+                  <div class="dpad-pivot-dot"></div>
+                </div>
+                <button id="btnUp" class="d-btn d-btn-up" type="button" aria-label="Up">
+                  <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h6v8h4v-8h6z"/></svg>
+                </button>
+                <button id="btnDown" class="d-btn d-btn-down" type="button" aria-label="Down">
+                  <svg viewBox="0 0 24 24"><path d="M12 20l8-8h-6v-8h-4v8h-6z"/></svg>
+                </button>
+                <button id="btnLeft" class="d-btn d-btn-left" type="button" aria-label="Left">
+                  <svg viewBox="0 0 24 24"><path d="M4 12l8-8v6h8v4h-8v6z"/></svg>
+                </button>
+                <button id="btnRight" class="d-btn d-btn-right" type="button" aria-label="Right">
+                  <svg viewBox="0 0 24 24"><path d="M20 12l-8 8v-6h-8v-4h8v-6z"/></svg>
+                </button>
+              </div>
+            </div>
+          </footer>
+        </div>
+
+        <aside class="desktop-sidebar" aria-label="Desktop Arcade Controls and Info">
+          <div class="side-card">
+            <div class="side-card-header">
+              <span class="side-title">DESKTOP CONTROLS</span>
+              <span id="desktopFpsCounter" class="fps-counter">60 FPS</span>
+            </div>
+            <ul class="key-list">
+              <li><kbd>↑ ↓ ← →</kbd> / <kbd>WASD</kbd> <span>MOVE</span></li>
+              <li><kbd>P</kbd> <span>PAUSE / RESUME</span></li>
+              <li><kbd>M</kbd> <span>MUTE AUDIO</span></li>
+              <li><kbd>F</kbd> <span>FULLSCREEN</span></li>
+            </ul>
+            <div class="side-actions">
+              <button id="desktopPauseBtn" class="arcade-pill side-btn" type="button">PAUSE</button>
+              <button id="desktopNewGameBtn" class="arcade-pill side-btn side-btn-accent" type="button">NEW GAME</button>
+            </div>
+            <button id="desktopMenuBtn" class="arcade-pill side-btn" type="button">MAIN MENU</button>
+            <div id="perfStats" class="perf-stats">UPD 0.00ms | RND 0.00ms</div>
+          </div>
+
+          <div class="side-card">
+            <div class="side-title">GHOST CAST</div>
+            <ul class="ghost-list">
+              <li><span class="ghost-dot" style="background:#FF0000"></span><span>BLINKY</span><span class="ghost-role">CHASER</span></li>
+              <li><span class="ghost-dot" style="background:#FFB8FF"></span><span>PINKY</span><span class="ghost-role">AMBUSHER</span></li>
+              <li><span class="ghost-dot" style="background:#00FFFF"></span><span>INKY</span><span class="ghost-role">FLANKER</span></li>
+              <li><span class="ghost-dot" style="background:#FFB852"></span><span>CLYDE</span><span class="ghost-role">SHY</span></li>
+            </ul>
+          </div>
+
+          <div class="side-card">
+            <div class="side-title">SCORING</div>
+            <ul class="score-list">
+              <li><span>DOT / ENERGIZER</span><span class="score-pts">10 / 50</span></li>
+              <li><span>FRIGHTENED GHOST</span><span class="score-pts">200-1600</span></li>
+              <li><span>EXTRA LIFE</span><span class="score-pts">10,000</span></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+  <div id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Settings">
+    <div class="modal-box">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close">✕</button>
+      <h2 class="modal-title">SETTINGS</h2>
+      <div class="settings-row">
+        <label for="volumeSlider">MASTER VOLUME <span id="volumeValue">70%</span></label>
+        <input id="volumeSlider" type="range" min="0" max="100" value="70">
+      </div>
+      <div class="settings-row settings-row--inline">
+        <label for="settingsMuteToggle">MUTE AUDIO</label>
+        <input id="settingsMuteToggle" type="checkbox">
+      </div>
+      <div class="settings-row settings-row--inline">
+        <label for="settingsVibrationToggle">MOBILE VIBRATION</label>
+        <input id="settingsVibrationToggle" type="checkbox" checked>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-leaderboard" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Leaderboard">
+    <div class="modal-box modal-box--wide">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close">✕</button>
+      <h2 class="modal-title">LEADERBOARD</h2>
+      <table class="leaderboard-table">
+        <thead>
+          <tr><th>RANK</th><th>NAME</th><th>SCORE</th><th>RND</th><th>MODE</th></tr>
+        </thead>
+        <tbody id="leaderboardBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="modal-achievements" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Achievements">
+    <div class="modal-box modal-box--wide">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close">✕</button>
+      <h2 class="modal-title">ACHIEVEMENTS</h2>
+      <div id="achievementsGrid" class="achievements-grid"></div>
+    </div>
+  </div>
+
+  <div id="achievement-toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/engine.js"></script>
+</body>
+</html>

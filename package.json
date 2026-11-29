@@ -1,0 +1,14 @@
+{
+  "name": "retro-pacman-arcade",
+  "version": "1.0.0",
+  "description": "Retro Pac-Man Arcade game built from Stitch MCP design",
+  "private": true,
+  "scripts": {
+    "start": "node tests/serve.mjs",
+    "desktop": "node launch-desktop.mjs",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}

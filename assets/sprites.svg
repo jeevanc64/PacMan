@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="icon-pacman-life" viewBox="0 0 24 24">
+    <path d="M12 2a10 10 0 1 0 10 10l-10-3z"/>
+  </symbol>
+  <symbol id="icon-arrow-up" viewBox="0 0 24 24">
+    <path d="M12 4l-8 8h6v8h4v-8h6z"/>
+  </symbol>
+  <symbol id="icon-arrow-down" viewBox="0 0 24 24">
+    <path d="M12 20l8-8h-6v-8h-4v8h-6z"/>
+  </symbol>
+  <symbol id="icon-arrow-left" viewBox="0 0 24 24">
+    <path d="M4 12l8-8v6h8v4h-8v6z"/>
+  </symbol>
+  <symbol id="icon-arrow-right" viewBox="0 0 24 24">
+    <path d="M20 12l-8 8v-6h-8v-4h8v-6z"/>
+  </symbol>
+</svg>
